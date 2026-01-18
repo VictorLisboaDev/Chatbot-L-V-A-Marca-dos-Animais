@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🐕 L&V A Marca dos Animais - Ateliê de Colares Veterinários</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+</head>
+<body>
+    <!-- Header da Loja -->
+    <header class="store-header">
+        <div class="container">
+            <div class="logo-section">
+                <div class="logo-icon">🩺</div>
+                <div class="logo-text">
+                    <h1>L&V</h1>
+                    <p>A Marca dos Animais</p>
+                    <span class="tagline">Ateliê de Colares Veterinários</span>
+                    <span class="tagline-sub">Conforto que substitui o cone!</span>
+                </div>
+            </div>
+            <div class="store-info">
+                <div class="info-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <strong>Nosso Ateliê</strong>
+                        <p>Rua 16c, casa 49a - Conj. Industrial</p>
+                        <p>Maracanaú, CE</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-phone"></i>
+                    <div>
+                        <strong>WhatsApp</strong>
+                        <p>(85) 99299-5569</p>
+                        <button class="whatsapp-btn" id="header-whatsapp">
+                            <i class="fab fa-whatsapp"></i> Falar agora
+                        </button>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-industry"></i>
+                    <div>
+                        <strong>Produção</strong>
+                        <p>Costura artesanal</p>
+                        <p>Sob medida para seu pet</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Sidebar com Produtos -->
+        <aside class="products-sidebar">
+            <h2><i class="fas fa-bandage"></i> Nossos Colares</h2>
+            
+            <div class="product-category">
+                <h3>🐕 Para Cães</h3>
+                <div class="product-item" data-product="coleira-conforto">
+                    <div class="product-color" style="background: #FF6B6B;"></div>
+                    <div class="product-info">
+                        <strong>Coleira Conforto</strong>
+                        <p>Macia e respirável</p>
+                        <span class="product-tag">Mais vendido</span>
+                    </div>
+                </div>
+                <div class="product-item" data-product="coleira-premium">
+                    <div class="product-color" style="background: #4A90E2;"></div>
+                    <div class="product-info">
+                        <strong>Coleira Premium</strong>
+                        <p>Material premium</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-category">
+                <h3>🐈 Para Gatos</h3>
+                <div class="product-item" data-product="coleira-gato">
+                    <div class="product-color" style="background: #7ED321;"></div>
+                    <div class="product-info">
+                        <strong>Coleira Feline</strong>
+                        <p>Leve e confortável</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-category">
+                <h3>📏 Tamanhos e Preços</h3>
+                <div class="size-chart">
+                    <div class="size-item">
+                        <span class="size-label">PP</span>
+                        <span class="size-price">R$ 22,00</span>
+                    </div>
+                    <div class="size-item">
+                        <span class="size-label">P</span>
+                        <span class="size-price">R$ 25,00</span>
+                    </div>
+                    <div class="size-item">
+                        <span class="size-label">M</span>
+                        <span class="size-price">R$ 27,00</span>
+                    </div>
+                    <div class="size-item">
+                        <span class="size-label">G</span>
+                        <span class="size-price">R$ 32,00</span>
+                    </div>
+                    <div class="size-item">
+                        <span class="size-label">GG</span>
+                        <span class="size-price">R$ 38,00</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="promo-banner">
+                <h4>🎨 Personalização</h4>
+                <p>Escolha sua estampa!</p>
+                <small>Várias cores disponíveis</small>
+            </div>
+
+            <div class="contact-sidebar">
+                <h4><i class="fas fa-info-circle"></i> Informações</h4>
+                <p><i class="fas fa-syringe"></i> <strong>Substitui o cone</strong></p>
+                <p><i class="fas fa-bed"></i> <strong>Conforto para dormir</strong></p>
+                <p><i class="fas fa-ruler"></i> <strong>Sob medida</strong></p>
+                <button class="sidebar-btn" id="sidebar-instagram">
+                    <i class="fab fa-instagram"></i> @lv.amarcadosanimais
+                </button>
+            </div>
+        </aside>
+
+        <!-- Área do Chat -->
+        <main class="chat-area">
+            <!-- Cabeçalho do Chat -->
+            <div class="chat-header">
+                <div class="chat-avatar">
+                    <div class="avatar-icon">🐾</div>
+                    <div class="avatar-status online"></div>
+                </div>
+                <div class="chat-info">
+                    <h2>Luna - Assistente L&V</h2>
+                    <p>Especialista em colares veterinários. Posso ajudar com medidas, preços e informações!</p>
+                </div>
+                <div class="chat-actions">
+                    <button class="action-btn" title="Medir meu pet" id="measure-btn">
+                        <i class="fas fa-ruler"></i>
+                    </button>
+                    <button class="action-btn" title="Ver estampas" id="patterns-btn">
+                        <i class="fas fa-palette"></i>
+                    </button>
+                    <button class="action-btn" title="Como chegar" id="location-help">
+                        <i class="fas fa-map"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mensagens do Chat -->
+            <div class="messages-container" id="messages-container">
+                <!-- Mensagem inicial do bot -->
+                <div class="message bot-message">
+                    <div class="message-avatar">🐾</div>
+                    <div class="message-content">
+                        <div class="message-text">
+                            <strong>Olá! Eu sou a Luna da L&V A Marca dos Animais! 🩺</strong>
+                            <br><br>
+                            Somos um ateliê especializado em <strong>colares veterinários</strong> que substituem o cone tradicional, proporcionando conforto para seu pet pós-cirurgia ou tratamento.
+                            <br><br>
+                            Como posso ajudar? Escolha uma opção:
+                        </div>
+                        <div class="message-time">Agora</div>
+                    </div>
+                </div>
+
+                <!-- Opções rápidas -->
+                <div class="quick-options">
+                    <button class="quick-option" data-option="1">
+                        <i class="fas fa-ruler"></i> Tamanhos e Preços
+                    </button>
+                    <button class="quick-option" data-option="2">
+                        <i class="fas fa-map-marker-alt"></i> Como chegar
+                    </button>
+                    <button class="quick-option" data-option="3">
+                        <i class="fas fa-syringe"></i> Benefícios
+                    </button>
+                    <button class="quick-option" data-option="4">
+                        <i class="fas fa-paw"></i> Para cães ou gatos?
+                    </button>
+                    <button class="quick-option" data-option="5">
+                        <i class="fas fa-palette"></i> Cores e Estampas
+                    </button>
+                    <button class="quick-option" data-option="6">
+                        <i class="fas fa-credit-card"></i> Formas de Pagamento
+                    </button>
+                </div>
+            </div>
+
+            <!-- Área de entrada -->
+            <div class="input-area">
+                <div class="input-options">
+                    <button class="input-option-btn" title="Enviar medida" id="send-measure">
+                        <i class="fas fa-ruler-combined"></i>
+                    </button>
+                    <button class="input-option-btn" title="Ver foto" id="photo-btn">
+                        <i class="fas fa-camera"></i>
+                    </button>
+                    <button class="input-option-btn" title="Falar no WhatsApp" id="whatsapp-chat">
+                        <i class="fab fa-whatsapp"></i>
+                    </button>
+                </div>
+                
+                <div class="input-wrapper">
+                    <input type="text" id="message-input" 
+                           placeholder="Digite sua mensagem... (Ex: 'Qual tamanho para meu labrador?')"
+                           autocomplete="off">
+                    <button id="send-btn">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+                
+                <div class="input-suggestions">
+                    <span>Pergunte sobre:</span>
+                    <button class="suggestion-btn" data-text="Quero comprar um colar">Comprar</button>
+                    <button class="suggestion-btn" data-text="Como medir meu cachorro?">Medir</button>
+                    <button class="suggestion-btn" data-text="Quais cores disponíveis?">Cores</button>
+                    <button class="suggestion-btn" data-text="Funciona para gatos?">Gatos</button>
+                </div>
+            </div>
+
+            <!-- Menu de comandos -->
+            <div class="commands-menu">
+                <h3><i class="fas fa-comment-medical"></i> Comandos Rápidos</h3>
+                <div class="commands-grid">
+                    <button class="command-btn" data-command="/precos">
+                        <i class="fas fa-tag"></i> /precos
+                    </button>
+                    <button class="command-btn" data-command="/tamanho">
+                        <i class="fas fa-ruler"></i> /tamanho
+                    </button>
+                    <button class="command-btn" data-command="/endereco">
+                        <i class="fas fa-map"></i> /endereco
+                    </button>
+                    <button class="command-btn" data-command="/pix">
+                        <i class="fas fa-qrcode"></i> /pix
+                    </button>
+                    <button class="command-btn" data-command="/instagram">
+                        <i class="fab fa-instagram"></i> /instagram
+                    </button>
+                    <button class="command-btn" data-command="/beneficios">
+                        <i class="fas fa-heart"></i> /beneficios
+                    </button>
+                    <button class="command-btn" data-command="/medir">
+                        <i class="fas fa-ruler-combined"></i> /medir
+                    </button>
+                    <button class="command-btn" data-command="/contato">
+                        <i class="fas fa-phone"></i> /contato
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Painel de informações -->
+        <aside class="info-panel">
+            <div class="panel-section">
+                <h3><i class="fas fa-home"></i> Nosso Ateliê</h3>
+                <div class="address-info">
+                    <p><strong>Endereço:</strong></p>
+                    <p>Rua 16c, casa 49a</p>
+                    <p>Conjunto Industrial</p>
+                    <p>Maracanaú - CE</p>
+                    <br>
+                    <p><i class="fas fa-exclamation-circle"></i> <strong>Retirada no local</strong></p>
+                    <p><small>Não realizamos entregas</small></p>
+                </div>
+                <button class="panel-btn" id="copy-address">
+                    <i class="far fa-copy"></i> Copiar endereço
+                </button>
+            </div>
+
+            <div class="panel-section">
+                <h3><i class="fas fa-wallet"></i> Pagamento</h3>
+                <div class="payment-info">
+                    <p><strong>PIX:</strong></p>
+                    <p class="pix-info">711.034.653-68</p>
+                    <p><small>Maria de Lourdes dos Santos Silva</small></p>
+                    <p><small>Banco do Nordeste</small></p>
+                    <br>
+                    <p><strong>Aceitamos:</strong></p>
+                    <p>💵 Dinheiro</p>
+                    <p>📱 PIX</p>
+                </div>
+                <button class="panel-btn" id="copy-pix">
+                    <i class="far fa-copy"></i> Copiar PIX
+                </button>
+            </div>
+
+            <div class="panel-section">
+                <h3><i class="fas fa-headset"></i> Contato</h3>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fab fa-whatsapp"></i>
+                        <div>
+                            <strong>WhatsApp</strong>
+                            <p>(85) 99299-5569</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fab fa-instagram"></i>
+                        <div>
+                            <strong>Instagram</strong>
+                            <p>@lv.amarcadosanimais</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <strong>E-mail</strong>
+                            <p>lu.santos.mlss@gmail.com</p>
+                        </div>
+                    </div>
+                </div>
+                <button class="panel-btn whatsapp-btn" id="panel-whatsapp">
+                    <i class="fab fa-whatsapp"></i> Falar no WhatsApp
+                </button>
+            </div>
+
+            <div class="panel-section">
+                <h3><i class="fas fa-paw"></i> Vantagens</h3>
+                <div class="benefits">
+                    <p>✅ Substitui o cone plástico</p>
+                    <p>✅ Confortável para dormir</p>
+                    <p>✅ Não estressa o animal</p>
+                    <p>✅ Material respirável</p>
+                    <p>✅ Lavável e reutilizável</p>
+                    <p>✅ Várias estampas e cores</p>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Modal de Informações -->
+    <div id="info-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div id="modal-content">
+                <!-- Conteúdo dinâmico -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-section">
+                <h3>L&V A Marca dos Animais</h3>
+                <p>Ateliê especializado em colares veterinários</p>
+                <p>Conforto e qualidade para seu pet 🐕🐈</p>
+            </div>
+            <div class="footer-section">
+                <h3>Redes Sociais</h3>
+                <div class="social-links">
+                    <a href="https://instagram.com/lv.amarcadosanimais" target="_blank">
+                        <i class="fab fa-instagram"></i> Instagram
+                    </a>
+                    <a href="https://wa.me/5585992995569" target="_blank">
+                        <i class="fab fa-whatsapp"></i> WhatsApp
+                    </a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Produção Artesanal</h3>
+                <p>Cada colar é feito com cuidado e atenção aos detalhes</p>
+                <p>🪡 Costura de qualidade 🪡</p>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2024 L&V A Marca dos Animais - Ateliê de Colares Veterinários</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

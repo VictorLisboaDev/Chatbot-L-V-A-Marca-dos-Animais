@@ -1,0 +1,268 @@
+/* style.css - ATELIÊ L&V */
+:root {
+    --primary-color: #2E8B57;        /* Verde veterinário */
+    --secondary-color: #4682B4;      /* Azul confiança */
+    --accent-color: #FF7F50;         /* Coral ateliê */
+    --neutral-dark: #2F4F4F;         /* Verde escuro */
+    --neutral-light: #F5FFFA;        /* Verde muito claro */
+    --neutral-gray: #708090;         /* Cinza pedra */
+    --success-color: #32CD32;        /* Verde sucesso */
+    --warning-color: #FFA500;        /* Laranja atenção */
+    
+    /* Cores dos colares */
+    --collar-red: #FF6B6B;
+    --collar-blue: #4A90E2;
+    --collar-green: #7ED321;
+    --collar-yellow: #FFD700;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', 'Roboto', sans-serif;
+    background: linear-gradient(135deg, #f0fff0 0%, #e6f7e6 100%);
+    color: var(--neutral-dark);
+    line-height: 1.6;
+}
+
+/* Header atualizado */
+.store-header {
+    background: linear-gradient(135deg, var(--neutral-dark) 0%, #3A5F5F 100%);
+    color: white;
+    padding: 15px 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.logo-icon {
+    background: var(--accent-color);
+    color: white;
+}
+
+.logo-text h1 {
+    color: var(--accent-color);
+}
+
+.logo-text p {
+    color: var(--primary-color);
+}
+
+.tagline-sub {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--warning-color);
+    margin-top: 2px;
+}
+
+.whatsapp-btn {
+    background: #25D366;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 5px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 5px;
+    transition: all 0.3s;
+}
+
+.whatsapp-btn:hover {
+    background: #1da851;
+    transform: translateY(-2px);
+}
+
+/* Produtos atualizados */
+.product-color {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    flex-shrink: 0;
+}
+
+.size-chart {
+    background: var(--neutral-light);
+    border-radius: 10px;
+    padding: 15px;
+}
+
+.size-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px dashed #ddd;
+}
+
+.size-item:last-child {
+    border-bottom: none;
+}
+
+.size-label {
+    background: var(--primary-color);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 15px;
+    font-weight: bold;
+    min-width: 40px;
+    text-align: center;
+}
+
+.size-price {
+    font-weight: bold;
+    color: var(--accent-color);
+    font-size: 1.1rem;
+}
+
+.contact-sidebar {
+    background: linear-gradient(135deg, var(--secondary-color) 0%, #5a9bd4 100%);
+    color: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+.contact-sidebar h4 {
+    color: white;
+    margin-bottom: 15px;
+}
+
+.contact-sidebar p {
+    margin: 8px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sidebar-btn {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: 2px solid white;
+    padding: 10px;
+    border-radius: 8px;
+    margin-top: 15px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: all 0.3s;
+}
+
+.sidebar-btn:hover {
+    background: white;
+    color: var(--secondary-color);
+}
+
+/* Chat atualizado */
+.chat-header {
+    background: linear-gradient(135deg, var(--primary-color) 0%, #3CB371 100%);
+}
+
+.avatar-icon {
+    background: white;
+    color: var(--primary-color);
+}
+
+/* Painel de informações atualizado */
+.address-info {
+    background: var(--neutral-light);
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.pix-info {
+    background: #f0f8ff;
+    padding: 10px;
+    border-radius: 8px;
+    font-family: monospace;
+    font-size: 0.9rem;
+    color: var(--neutral-dark);
+    border: 2px dashed var(--secondary-color);
+    margin: 10px 0;
+    word-break: break-all;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--neutral-light);
+}
+
+.contact-item:last-child {
+    border-bottom: none;
+}
+
+.contact-item i {
+    color: var(--primary-color);
+    font-size: 1.2rem;
+    min-width: 25px;
+}
+
+.panel-btn {
+    width: 100%;
+    padding: 10px;
+    background: var(--neutral-light);
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+    border-radius: 8px;
+    margin-top: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.3s;
+}
+
+.panel-btn:hover {
+    background: var(--primary-color);
+    color: white;
+}
+
+.panel-btn.whatsapp-btn {
+    background: #25D366;
+    border-color: #25D366;
+    color: white;
+}
+
+.panel-btn.whatsapp-btn:hover {
+    background: #1da851;
+}
+
+.benefits {
+    background: var(--neutral-light);
+    padding: 15px;
+    border-radius: 8px;
+}
+
+.benefits p {
+    margin: 5px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .store-info {
+        text-align: left;
+    }
+    
+    .contact-sidebar {
+        display: none;
+    }
+    
+    .quick-options {
+        grid-template-columns: 1fr;
+    }
+}
