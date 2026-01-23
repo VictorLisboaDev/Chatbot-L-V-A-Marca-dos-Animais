@@ -1,4 +1,4 @@
-// script.js - CHATBOT L&V VETERINÁRIO
+// script.js - CHATBOT L&V A MARCA DOS ANIMAIS
 class VetChatbot {
     constructor() {
         this.conversation = [];
@@ -9,19 +9,19 @@ class VetChatbot {
             measure: ''
         };
         
-        // Dados da loja
+        // Dados atualizados da loja
         this.storeInfo = {
             name: "L&V A Marca dos Animais",
             address: "Rua 16c, casa 49a, Conjunto Industrial, Maracanaú - CE",
             phone: "+55 (85) 99299-5569",
             instagram: "@lv.amarcadosanimais",
             email: "lu.santos.mlss@gmail.com",
-            pix: "711.034.653-68",
-            pixOwner: "Maria de Lourdes dos Santos Silva - Banco do Nordeste",
+            pix: "(85) 99299-5569", // AGORA É O TELEFONE
+            pixOwner: "Chave PIX por telefone",
             noDelivery: true
         };
         
-        // Preços
+        // Preços (mantidos)
         this.prices = {
             "PP": "R$ 22,00",
             "P": "R$ 25,00", 
@@ -30,7 +30,7 @@ class VetChatbot {
             "GG": "R$ 38,00"
         };
         
-        // Benefícios
+        // Benefícios atualizados
         this.benefits = [
             "Substitui o cone plástico tradicional",
             "Confortável para o animal dormir",
@@ -39,27 +39,27 @@ class VetChatbot {
             "Lavável e reutilizável",
             "Várias estampas e cores disponíveis",
             "Feito sob medida para seu pet",
-            "Produção artesanal com qualidade"
+            "Produção artesanal com qualidade",
+            "Pedidos sob encomenda com pagamento facilitado"
         ];
         
-        // Cores disponíveis
-        this.colors = [
-            {name: "Vermelho", code: "#FF6B6B"},
-            {name: "Azul", code: "#4A90E2"},
-            {name: "Verde", code: "#7ED321"},
-            {name: "Amarelo", code: "#FFD700"},
-            {name: "Rosa", code: "#FF69B4"},
-            {name: "Roxo", code: "#9B59B6"},
-            {name: "Preto", code: "#2C3E50"},
-            {name: "Branco", code: "#FFFFFF", border: "#ddd"}
-        ];
+        // Informações de encomenda
+        this.orderInfo = {
+            title: "✨ Pedidos sob encomenda",
+            description: "Tudo feito com carinho e exclusividade. 💙",
+            steps: [
+                "50% no momento da encomenda",
+                "50% no momento da entrega"
+            ],
+            footer: "🐾 Aguardamos seu pedido!"
+        };
         
         this.init();
     }
 
     init() {
         this.setupEventListeners();
-        this.addBotMessage("Olá! Eu sou a Luna da <strong>L&V A Marca dos Animais</strong>! 🩺<br><br>Somos um ateliê especializado em <strong>colares veterinários</strong> que substituem o cone tradicional, proporcionando conforto para seu pet pós-cirurgia ou tratamento.<br><br>Como posso ajudar? Escolha uma opção:");
+        this.addBotMessage("Olá! Eu sou a Luna da <strong>L&V A Marca dos Animais</strong>! 🩺<br><br>Somos um ateliê especializado em <strong>colares cirúrgicos</strong> que substituem o cone tradicional, proporcionando conforto para seu pet pós-cirurgia ou tratamento.<br><br>Como posso ajudar? Escolha uma opção:");
         this.showQuickOptions();
     }
 
@@ -108,16 +108,11 @@ class VetChatbot {
         
         // Copiar informações
         document.getElementById('copy-address').addEventListener('click', () => this.copyToClipboard(this.storeInfo.address, "Endereço copiado!"));
-        document.getElementById('copy-pix').addEventListener('click', () => this.copyToClipboard(this.storeInfo.pix, "Chave PIX copiada!"));
+        document.getElementById('copy-pix').addEventListener('click', () => this.copyToClipboard(this.storeInfo.pix, "Telefone PIX copiado!"));
         
         // Instagram
         document.getElementById('sidebar-instagram').addEventListener('click', () => {
             window.open(`https://instagram.com/${this.storeInfo.instagram.replace('@', '')}`, '_blank');
-        });
-
-        // Modal
-        document.querySelector('.close-modal').addEventListener('click', () => {
-            this.closeModal();
         });
 
         // Produtos
@@ -177,7 +172,9 @@ class VetChatbot {
         container.appendChild(messageDiv);
         
         if (showOptions) {
-            this.showQuickOptions();
+            setTimeout(() => {
+                this.showQuickOptions();
+            }, 300);
         }
         
         this.scrollToBottom();
@@ -200,7 +197,7 @@ class VetChatbot {
         else if (message.includes('endereço') || message.includes('local') || message.includes('chegar') || message.includes('mapa')) {
             this.showLocationInfo();
         }
-        else if (message.includes('pix') || message.includes('pagamento') || message.includes('pagamento')) {
+        else if (message.includes('pix') || message.includes('pagamento') || message.includes('pagamento') || message.includes('encomenda')) {
             this.showPaymentInfo();
         }
         else if (message.includes('benefício') || message.includes('vantagem') || message.includes('por que') || message.includes('porque')) {
@@ -226,14 +223,8 @@ class VetChatbot {
         else if (message.includes('entrega') || message.includes('envio') || message.includes('frete')) {
             this.addBotMessage(`🚫 <strong>Não realizamos entregas.</strong><br><br>Os colares são retirados no nosso ateliê:<br><strong>${this.storeInfo.address}</strong><br><br>Assim garantimos que você possa ver e escolher pessoalmente a cor e estampa que mais gosta!`);
         }
-        else if (message.includes('comprar') || message.includes('quero comprar') || message.includes('adquirir')) {
-            this.addBotMessage(`Ótimo! Para comprar um colar veterinário:<br><br>
-            1️⃣ <strong>Meça o pescoço do seu pet</strong> (posso te ajudar)<br>
-            2️⃣ <strong>Escolha o tamanho:</strong> PP, P, M, G ou GG<br>
-            3️⃣ <strong>Escolha a cor ou estampa</strong><br>
-            4️⃣ <strong>Entre em contato pelo WhatsApp</strong> para combinarmos a retirada<br>
-            5️⃣ <strong>Pagamento</strong> via PIX, dinheiro ou presencial<br><br>
-            Qual tipo de pet você tem? 🐕 ou 🐈?`);
+        else if (message.includes('comprar') || message.includes('quero comprar') || message.includes('adquirir') || message.includes('encomendar')) {
+            this.showOrderInfo();
         }
         else {
             // Resposta padrão
@@ -242,7 +233,8 @@ class VetChatbot {
             • Saber como <strong>medir seu pet</strong><br>
             • Conhecer nossos <strong>benefícios</strong><br>
             • Ver <strong>cores disponíveis</strong><br>
-            • Obter nosso <strong>endereço</strong> para retirada<br><br>
+            • Obter nosso <strong>endereço</strong> para retirada<br>
+            • Informações sobre <strong>encomendas</strong><br><br>
             Ou use os comandos rápidos abaixo!`);
         }
     }
@@ -416,18 +408,36 @@ class VetChatbot {
         <code>${this.storeInfo.pix}</code><br>
         <small>${this.storeInfo.pixOwner}</small><br><br>
         
+        <strong>✨ ENCOMENDAS:</strong><br>
+        • 50% no momento da encomenda<br>
+        • 50% no momento da entrega<br>
+        • Tudo feito com carinho e exclusividade 💙<br><br>
+        
         <strong>💵 Dinheiro:</strong><br>
         Aceitamos na retirada do produto<br><br>
         
-        <strong>🏦 Transferência:</strong><br>
-        Consulte outras opções via WhatsApp<br><br>
-        
         <strong>ℹ️ Informações:</strong><br>
-        • Pagamento antecipado via PIX garante reserva do produto<br>
+        • Pagamento antecipado via PIX garante reserva<br>
         • Na retirada pode pagar em dinheiro também<br>
         • Não trabalhamos com cartão de crédito`;
         
         this.addBotMessage(paymentInfo);
+    }
+
+    showOrderInfo() {
+        let orderText = `<strong>${this.orderInfo.title}</strong><br><br>`;
+        orderText += `${this.orderInfo.description}<br><br>`;
+        
+        this.orderInfo.steps.forEach(step => {
+            orderText += `✔️ ${step}<br>`;
+        });
+        
+        orderText += `<br>${this.orderInfo.footer}<br><br>`;
+        orderText += `<strong>📞 Entre em contato:</strong><br>`;
+        orderText += `WhatsApp: ${this.storeInfo.phone}<br>`;
+        orderText += `Para combinarmos medidas, cores e pagamento!`;
+        
+        this.addBotMessage(orderText);
     }
 
     showBenefits() {
@@ -448,12 +458,16 @@ class VetChatbot {
     showColors() {
         let colorsText = `<strong>🎨 CORES E ESTAMPAS DISPONÍVEIS:</strong><br><br>`;
         
-        this.colors.forEach(color => {
-            const borderStyle = color.border ? `border: 2px solid ${color.border};` : '';
-            colorsText += `<span style="display: inline-block; width: 20px; height: 20px; background: ${color.code}; ${borderStyle} border-radius: 4px; margin-right: 5px;"></span> ${color.name}<br>`;
-        });
+        colorsText += `<div style="display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0;">`;
+        colorsText += `<div style="width: 30px; height: 30px; background: #4A90E2; border-radius: 6px; border: 2px solid white;"></div> Azul`;
+        colorsText += `<div style="width: 30px; height: 30px; background: #2E8B57; border-radius: 6px; border: 2px solid white;"></div> Verde`;
+        colorsText += `<div style="width: 30px; height: 30px; background: #FF6B6B; border-radius: 6px; border: 2px solid white;"></div> Vermelho`;
+        colorsText += `<div style="width: 30px; height: 30px; background: #FFD700; border-radius: 6px; border: 2px solid white;"></div> Amarelo`;
+        colorsText += `<div style="width: 30px; height: 30px; background: #9B59B6; border-radius: 6px; border: 2px solid white;"></div> Roxo`;
+        colorsText += `<div style="width: 30px; height: 30px; background: #2C3E50; border-radius: 6px; border: 2px solid white;"></div> Preto`;
+        colorsText += `</div><br>`;
         
-        colorsText += `<br><strong>🪡 Sobre as estampas:</strong><br>`;
+        colorsText += `<strong>🪡 Sobre as estampas:</strong><br>`;
         colorsText += `• Tecidos de algodão e malha<br>`;
         colorsText += `• Estampas variadas (floral, listrado, bolinhas)<br>`;
         colorsText += `• Consulte disponibilidade via WhatsApp<br><br>`;
@@ -467,7 +481,7 @@ class VetChatbot {
         <strong>📱 NOSSAS REDES SOCIAIS:</strong><br><br>
         
         <strong>Instagram:</strong><br>
-        <a href="https://instagram.com/${this.storeInfo.instagram.replace('@', '')}" target="_blank" style="color: #E4405F;">
+        <a href="https://instagram.com/${this.storeInfo.instagram.replace('@', '')}" target="_blank" style="color: #E4405F; text-decoration: none;">
             <i class="fab fa-instagram"></i> ${this.storeInfo.instagram}
         </a><br><br>
         
@@ -488,7 +502,7 @@ class VetChatbot {
         <strong>📞 CONTATO L&V:</strong><br><br>
         
         <strong>WhatsApp:</strong><br>
-        <a href="https://wa.me/${this.storeInfo.phone.replace(/\D/g, '')}" target="_blank" style="color: #25D366;">
+        <a href="https://wa.me/${this.storeInfo.phone.replace(/\D/g, '')}" target="_blank" style="color: #25D366; text-decoration: none;">
             <i class="fab fa-whatsapp"></i> ${this.storeInfo.phone}
         </a><br><br>
         
@@ -554,7 +568,7 @@ class VetChatbot {
     }
 
     openWhatsApp() {
-        const message = encodeURIComponent(`Olá L&V! Vi o site e gostaria de informações sobre os colares veterinários.`);
+        const message = encodeURIComponent(`Olá L&V! Vi o site e gostaria de informações sobre os colares cirúrgicos.`);
         window.open(`https://wa.me/${this.storeInfo.phone.replace(/\D/g, '')}?text=${message}`, '_blank');
     }
 
@@ -567,7 +581,6 @@ class VetChatbot {
     }
 
     showNotification(message) {
-        // Criar notificação
         const notification = document.createElement('div');
         notification.className = 'notification';
         notification.textContent = message;
@@ -582,6 +595,8 @@ class VetChatbot {
             box-shadow: 0 4px 12px rgba(0,0,0,0.2);
             z-index: 10000;
             animation: slideIn 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
         `;
         
         document.body.appendChild(notification);
@@ -601,13 +616,9 @@ class VetChatbot {
         const container = document.getElementById('messages-container');
         container.scrollTop = container.scrollHeight;
     }
-
-    closeModal() {
-        document.getElementById('info-modal').style.display = 'none';
-    }
 }
 
-// Inicializar o chatbot quando a página carregar
+// Inicializar o chatbot
 document.addEventListener('DOMContentLoaded', () => {
     window.vetChatbot = new VetChatbot();
     
@@ -622,28 +633,6 @@ document.addEventListener('DOMContentLoaded', () => {
             from { transform: translateX(0); opacity: 1; }
             to { transform: translateX(100%); opacity: 0; }
         }
-        .notification {
-            font-family: 'Poppins', sans-serif;
-        }
     `;
     document.head.appendChild(style);
 });
-
-// Funções globais para botões
-function openWhatsApp() {
-    if (window.vetChatbot) {
-        window.vetChatbot.openWhatsApp();
-    }
-}
-
-function copyAddress() {
-    if (window.vetChatbot) {
-        window.vetChatbot.copyToClipboard(window.vetChatbot.storeInfo.address, "Endereço copiado!");
-    }
-}
-
-function copyPix() {
-    if (window.vetChatbot) {
-        window.vetChatbot.copyToClipboard(window.vetChatbot.storeInfo.pix, "Chave PIX copiada!");
-    }
-}
